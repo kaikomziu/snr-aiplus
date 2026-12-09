@@ -363,6 +363,10 @@ public class RequestInGameManager
     }
     public static IEnumerator SendReport(string description, string title, string type, Dictionary<string, string> additionalInfo, Action<bool> callback, Action<float> progressCallback = null)
     {
+        // 非公式改造版（かるわか版）からは公式に報告を送らない
+        callback?.Invoke(false);
+        yield break;
+#pragma warning disable CS0162
         additionalInfo["message"] = description;
         additionalInfo["title"] = title;
         additionalInfo["version"] = "SNR:" + Statics.VersionString + "&AmongUs:" + Constants.GetBroadcastVersion();
@@ -411,6 +415,7 @@ public class RequestInGameManager
         }
         request.Dispose();
         callback(success);
+#pragma warning restore CS0162
     }
 
     public static IEnumerator hasNotifications(Action<bool> callback)

@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> **これは非公式の改造版「SuperNewRoles AI+」です（かるわか版）。** 公式とは関係ありません。不具合を公式に報告しないでください。
+> 追加した機能と導入方法は [README_aiplus.md](README_aiplus.md) を見てください。
+
 # SuperNewRoles
 ![SNRImage](/images/SNRImage.png)
 

@@ -109,10 +109,14 @@ public static class Analytics
 
     public static void SendAnalytics()
     {
+        // 非公式改造版（かるわか版）なので、公式の統計サーバーには送らない
+        return;
+#pragma warning disable CS0162
         if (!ConfigRoles.IsSendAnalytics.Value) return;
         PostSendClientData();
         if (AmongUsClient.Instance.AmHost)
             PostSendData();
+#pragma warning restore CS0162
     }
 
     public static void PostSendClientData()

@@ -477,7 +477,11 @@ public static class MainMenuManager_Start
         {
             // AndroidではSuperNewRolesの自動アップデートが無効化されているので、ボタンを表示しない
             if (ModHelpers.IsAndroid()) return;
+            // 非公式改造版（かるわか版）では公式版へのバージョン切り替えボタンを出さない
+            return;
+#pragma warning disable CS0162
             VersionUpdatesUI.InitializeMainMenuButton(__instance);
+#pragma warning restore CS0162
         }
         catch (Exception e)
         {

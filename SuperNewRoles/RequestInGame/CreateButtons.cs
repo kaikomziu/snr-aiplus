@@ -13,6 +13,9 @@ public class CreateButtons
     public static GameObject notificationBadge;
     public static void GenerateButtons(Transform parent, Vector3 position, AspectPosition.EdgeAlignments alignment)
     {
+        // 非公式改造版（かるわか版）なので、SuperNewRoles 公式への報告ボタンは出さない
+        return;
+#pragma warning disable CS0162
         ModManagerLateUpdatePatch.ForceNotificationCheck = true;
         GameObject bugReportButton = GameObject.Instantiate(AssetManager.GetAsset<GameObject>("bugReport"), parent);
         bugReportButton.transform.localPosition = position;
@@ -32,6 +35,7 @@ public class CreateButtons
         aspectPosition.OnEnable();
         button = aspectPosition;
         notificationBadge = bugReportButton.transform.Find("badge").gameObject;
+#pragma warning restore CS0162
     }
 
     [HarmonyPatch(typeof(ModManager), nameof(ModManager.LateUpdate))]

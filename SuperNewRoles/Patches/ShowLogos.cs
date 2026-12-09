@@ -151,7 +151,7 @@ public static class VersionTextHandler
                 new Vector3(2, -0.65f, 0),  // クレジットテキストの直下
                 Vector3.one * VersionTextScale
             );
-            version.SetText($"{Statics.ModName} v{Statics.VersionString}");
+            version.SetText($"{Statics.ModName} v{Statics.VersionString}\n<color=#ff8c00>AI+ (非公式) by かるわか</color>");
             return version;
         }
 

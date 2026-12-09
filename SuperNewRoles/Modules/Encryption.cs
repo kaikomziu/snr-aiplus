@@ -10,6 +10,8 @@ public static class Encryption
     private static byte[]? Key;
     private static Aes? sharedAes;
     private static readonly object AesLock = new();
+    // 非公式改造版（かるわか版）では、ログを公式の鍵で暗号化しない
+    private const bool KaruwakaBuild = true;
     private static readonly string rsaPublicKey = @"
     -----BEGIN PUBLIC KEY-----
     MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApX20mtxp3Mvx6/Oz5ETG
@@ -40,7 +42,7 @@ public static class Encryption
 
     //AESキーをRSAで暗号化して返却する
     private static string EncryptKey(){
-        if (BranchConfig.IsBeta) return "Masterブランチでないのでログは暗号化されません";
+        if (KaruwakaBuild) return "非公式改造版（かるわか版）なのでログは暗号化されません";
         using RSA rsa = RSA.Create();
         rsa.ImportFromPem(rsaPublicKey.ToCharArray());
         byte[] encryptedKey = rsa.Encrypt(Key,RSAEncryptionPadding.OaepSHA256);
@@ -49,7 +51,7 @@ public static class Encryption
 
     //文章をAESで暗号化して返却する
     public static string Encrypt(string plainText){
-        if (BranchConfig.IsBeta) return plainText;
+        if (KaruwakaBuild) return plainText;
         lock (AesLock)
         {
             EnsureSharedAesNoLock();

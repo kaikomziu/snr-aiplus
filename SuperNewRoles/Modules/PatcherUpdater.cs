@@ -12,9 +12,10 @@ namespace SuperNewRoles.Modules;
 
 public static class PatcherUpdater
 {
+    // 非公式改造版（かるわか版）では、公式版へ自動で上書きする SuperNewRolesUpdatePatcher.dll は取得しない
+    private const string OfficialUpdatePatcher = "SuperNewRolesUpdatePatcher.dll";
     private static readonly List<string> patchers =
     [
-        "SuperNewRolesUpdatePatcher.dll",
         "BepInEx.SplashScreen.Patcher.BepInEx6.dll",
         "BepInEx.SplashScreen.GUI.exe"
     ];
@@ -24,9 +25,27 @@ public static class PatcherUpdater
     private static readonly List<string> currentPatchers = ModHelpers.IsAndroid() ? patchers_android : patchers;
     public static void Initialize()
     {
+        DisableOfficialUpdatePatcher();
         GameObject gameObject = new("PatcherUpdater");
         GameObject.DontDestroyOnLoad(gameObject);
         gameObject.AddComponent<PatcherUpdaterComponent>().StartCoroutine(CheckAndDownloadPatcher(gameObject).WrapToIl2Cpp());
+    }
+    /// <summary>公式の自動アップデーターが残っていたら無効化する（次回起動から改造版が公式版に戻されないように）</summary>
+    private static void DisableOfficialUpdatePatcher()
+    {
+        string path = Path.Combine(BepInEx.Paths.PatcherPluginPath, OfficialUpdatePatcher);
+        if (!File.Exists(path)) return;
+        try
+        {
+            string disabled = path + ".karuwaka-disabled";
+            if (File.Exists(disabled)) File.Delete(disabled);
+            File.Move(path, disabled);
+            Logger.Info("公式の自動アップデーターを無効化しました");
+        }
+        catch (Exception e)
+        {
+            Logger.Warning("公式の自動アップデーターを無効化できませんでした: " + e.Message);
+        }
     }
     private static IEnumerator CheckAndDownloadPatcher(GameObject gameObject)
     {
